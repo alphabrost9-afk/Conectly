@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "548129290126",
-    "project_id": "connectly-71fbc",
-    "storage_bucket": "connectly-71fbc.firebasestorage.app"
+    "project_number": "881458575834",
+    "project_id": "connectly-eb0ae",
+    "storage_bucket": "connectly-eb0ae.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:548129290126:android:426608eab8a276c14dd6df",
+        "mobilesdk_app_id": "1:881458575834:android:3dd912fc0cfaa8f92768e3",
         "android_client_info": {
           "package_name": "com.aistudio.connectly.rkpzqv"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA3ckVoh2DIFJmUC3hpdNLPKpVZlVvfPhs"
+          "current_key": "AIzaSyAWOEanmsFAIcrNWJoG9s9J4xA7PYK3Hf4"
         }
       ],
       "services": {

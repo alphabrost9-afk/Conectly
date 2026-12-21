@@ -1,5 +1,6 @@
 
 
+
 name: Connectly Android APK
 
 on:
@@ -21,14 +22,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Gradle
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gradle
+      - name: Setup Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
       - name: Locate Android project
         run: |
           PROJECT_DIR=$(find . -type f -name "settings.gradle.kts" -printf '%h\n' | head -n 1)
+
           if [ -z "$PROJECT_DIR" ]; then
             PROJECT_DIR=$(find . -type f -name "settings.gradle" -printf '%h\n' | head -n 1)
           fi
@@ -39,15 +41,16 @@ jobs:
           fi
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Android project found at: $PROJECT_DIR"
+          echo "Found project: $PROJECT_DIR"
 
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          gradle assembleDebug
+          gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Connectly-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "**/app/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error

@@ -26,12 +26,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gradle
 
+      - name: Locate Android project
+        run: |
+          PROJECT_DIR=$(find . -type f -name "settings.gradle.kts" -printf '%h\n' | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+            PROJECT_DIR=$(find . -type f -name "settings.gradle" -printf '%h\n' | head -n 1)
+          fi
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Gradle settings file not found"
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Android project found at: $PROJECT_DIR"
+
       - name: Build APK
-        working-directory: Conectly-main
-        run: gradle assembleDebug
+        run: |
+          cd "$PROJECT_DIR"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Connectly-APK
-          path: Conectly-main/app/build/outputs/apk/debug/*.apk
+          path: "**/build/outputs/apk/debug/*.apk"
